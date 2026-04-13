@@ -1,0 +1,333 @@
+{
+  "version": "3.0",
+  "created_at": "2026-04-14T07:40:30.430182",
+  "source_video": "C10390_rgb.mp4",
+  "video_duration_sec": 51.52,
+  "video_fps": 60.0,
+  "takt_time_sec": 80,
+  "extract_config": {
+    "backend": "gemini",
+    "model": "gemini-2.5-flash",
+    "mediapipe_model_complexity": 2,
+    "video_intelligence_api": false
+  },
+  "cycles": [
+    {
+      "cycle_id": 1,
+      "start_sec": 1.0,
+      "end_sec": 51.9,
+      "duration_sec": 50.9,
+      "confidence": 1.0
+    }
+  ],
+  "element_definitions": [
+    {
+      "element_id": 1,
+      "name": "Pick up screwdriver",
+      "name_ja": "ドライバーを手に取る",
+      "category": "incidental",
+      "category_ja": "付随",
+      "typical_duration_sec": 1.9
+    },
+    {
+      "element_id": 2,
+      "name": "Unscrew a component",
+      "name_ja": "部品をネジで外す",
+      "category": "value_add",
+      "category_ja": "正味",
+      "typical_duration_sec": 5.0
+    },
+    {
+      "element_id": 3,
+      "name": "Remove a component",
+      "name_ja": "部品を取り外す",
+      "category": "value_add",
+      "category_ja": "正味",
+      "typical_duration_sec": 1.0
+    },
+    {
+      "element_id": 4,
+      "name": "Place component aside",
+      "name_ja": "部品を脇に置く",
+      "category": "incidental",
+      "category_ja": "付随",
+      "typical_duration_sec": 1.0
+    },
+    {
+      "element_id": 5,
+      "name": "Place screwdriver down",
+      "name_ja": "ドライバーを置く",
+      "category": "incidental",
+      "category_ja": "付随",
+      "typical_duration_sec": 1.9
+    },
+    {
+      "element_id": 6,
+      "name": "Pause/Gesture",
+      "name_ja": "一時停止/ジェスチャー",
+      "category": "waste",
+      "category_ja": "ムダ",
+      "typical_duration_sec": 3.1
+    }
+  ],
+  "observations": [
+    {
+      "cycle_id": 1,
+      "element_id": 1,
+      "start_sec": 1.0,
+      "end_sec": 2.9,
+      "duration_sec": 1.9,
+      "frame_path": "frames/c01_e01.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 6.95,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 6,
+      "start_sec": 2.9,
+      "end_sec": 6.0,
+      "duration_sec": 3.1,
+      "frame_path": "frames/c01_e06.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 4.45,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 1,
+      "start_sec": 6.0,
+      "end_sec": 7.9,
+      "duration_sec": 1.9,
+      "frame_path": "frames/c01_e01.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 6.95,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 2,
+      "start_sec": 7.9,
+      "end_sec": 15.0,
+      "duration_sec": 7.1,
+      "frame_path": "frames/c01_e02.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 46.0,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 3,
+      "start_sec": 15.0,
+      "end_sec": 16.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e03.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 48.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 4,
+      "start_sec": 16.0,
+      "end_sec": 17.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e04.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 49.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 2,
+      "start_sec": 17.0,
+      "end_sec": 22.0,
+      "duration_sec": 5.0,
+      "frame_path": "frames/c01_e02.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 46.0,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 3,
+      "start_sec": 22.0,
+      "end_sec": 23.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e03.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 48.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 4,
+      "start_sec": 23.0,
+      "end_sec": 24.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e04.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 49.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 2,
+      "start_sec": 24.0,
+      "end_sec": 28.0,
+      "duration_sec": 4.0,
+      "frame_path": "frames/c01_e02.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 46.0,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 3,
+      "start_sec": 28.0,
+      "end_sec": 29.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e03.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 48.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 4,
+      "start_sec": 29.0,
+      "end_sec": 30.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e04.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 49.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 2,
+      "start_sec": 30.0,
+      "end_sec": 35.0,
+      "duration_sec": 5.0,
+      "frame_path": "frames/c01_e02.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 46.0,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 3,
+      "start_sec": 35.0,
+      "end_sec": 36.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e03.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 48.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 4,
+      "start_sec": 36.0,
+      "end_sec": 37.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e04.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 49.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 2,
+      "start_sec": 37.0,
+      "end_sec": 42.0,
+      "duration_sec": 5.0,
+      "frame_path": "frames/c01_e02.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 46.0,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 3,
+      "start_sec": 42.0,
+      "end_sec": 43.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e03.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 48.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 4,
+      "start_sec": 43.0,
+      "end_sec": 44.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e04.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 49.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 2,
+      "start_sec": 44.0,
+      "end_sec": 48.0,
+      "duration_sec": 4.0,
+      "frame_path": "frames/c01_e02.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 46.0,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 3,
+      "start_sec": 48.0,
+      "end_sec": 49.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e03.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 48.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 4,
+      "start_sec": 49.0,
+      "end_sec": 50.0,
+      "duration_sec": 1.0,
+      "frame_path": "frames/c01_e04.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 49.5,
+      "pose": null
+    },
+    {
+      "cycle_id": 1,
+      "element_id": 5,
+      "start_sec": 50.0,
+      "end_sec": 51.9,
+      "duration_sec": 1.9,
+      "frame_path": "frames/c01_e05.jpg",
+      "skeleton_path": null,
+      "frame_timestamp_sec": 50.95,
+      "pose": null
+    }
+  ],
+  "variance_summary": {
+    "cycle_times": [
+      50.9
+    ],
+    "mean_cycle_time": 50.9,
+    "stdev_cycle_time": null,
+    "utilization_pct": 63.6,
+    "per_element_variance": []
+  },
+  "video_intelligence": {
+    "available": false,
+    "shots": [],
+    "labels": [],
+    "objects": [],
+    "persons": []
+  }
+}

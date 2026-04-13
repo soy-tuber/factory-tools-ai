@@ -1,0 +1,8 @@
+streamlit>=1.50
+google-genai>=0.3
+opencv-python-headless>=4.10
+numpy>=1.26
+pandas>=2.2
+mediapipe>=0.10.18
+google-cloud-videointelligence>=2.14
+google-cloud-storage>=2.18

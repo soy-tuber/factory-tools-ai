@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Sample videos (download from Assembly101)
+*.mp4
+*.mov
+*.avi
+sample/
+
+# Generated outputs (keep one demo dir, ignore others)
+output/*
+!output/C10390_rgb/
+
+# Secrets
+.env
+*.key
+client_secrets.json
+settings.yaml
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
