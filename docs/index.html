@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Redesign</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --surface-2: #f0f0f2;
+    --border: #e2e2e6;
+    --text: #18181b;
+    --text-dim: #6b6b76;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f11;
+      --surface: #1a1a1d;
+      --surface-2: #232327;
+      --border: #303036;
+      --text: #ececee;
+      --text-dim: #9b9ba4;
+      --accent: #818cf8;
+      --accent-hover: #a5b4fc;
+      --accent-soft: #1e1b3a;
+      --danger: #f87171;
+      --danger-soft: #2a1515;
+      --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f11;
+    --surface: #1a1a1d;
+    --surface-2: #232327;
+    --border: #303036;
+    --text: #ececee;
+    --text-dim: #9b9ba4;
+    --accent: #818cf8;
+    --accent-hover: #a5b4fc;
+    --accent-soft: #1e1b3a;
+    --danger: #f87171;
+    --danger-soft: #2a1515;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+                 "Noto Sans JP", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 80px; }
+
+  header { text-align: center; margin-bottom: 32px; }
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--accent), #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { color: var(--text-dim); font-size: 15px; margin: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--text-dim); margin: 0 0 14px; font-weight: 600;
+  }
+
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  input[type=password], input[type=text], select {
+    width: 100%; padding: 10px 12px; font-size: 14px; font-family: inherit;
+    color: var(--text); background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 8px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .hint a { color: var(--accent); }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  /* Dropzone */
+  #drop {
+    border: 2px dashed var(--border); border-radius: var(--radius);
+    padding: 36px 20px; text-align: center; cursor: pointer;
+    transition: border-color .15s, background .15s;
+    background: var(--surface-2);
+  }
+  #drop:hover, #drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  #drop p { margin: 0; color: var(--text-dim); font-size: 14px; }
+  #drop strong { color: var(--accent); }
+  #thumb { max-height: 240px; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; }
+
+  button {
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    border: none; border-radius: 8px; padding: 13px 22px;
+    background: var(--accent); color: #fff; transition: background .15s;
+  }
+  button:hover:not(:disabled) { background: var(--accent-hover); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-full { width: 100%; }
+  .btn-ghost {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); padding: 9px 16px; font-size: 14px;
+  }
+  .btn-ghost:hover:not(:disabled) { background: var(--border); }
+
+  /* Comparison slider */
+  #compare {
+    position: relative; width: 100%; user-select: none;
+    border-radius: var(--radius); overflow: hidden; background: #000;
+    touch-action: none; cursor: ew-resize;
+  }
+  #compare img { display: block; width: 100%; }
+  #afterWrap {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  #afterWrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #handle {
+    position: absolute; top: 0; bottom: 0; width: 3px; background: #fff;
+    box-shadow: 0 0 8px rgba(0,0,0,.5); pointer-events: none;
+  }
+  #handle::after {
+    content: "⟷"; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%); background: #fff; color: #111;
+    width: 36px; height: 36px; border-radius: 50%; display: grid;
+    place-items: center; font-size: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+  .tag {
+    position: absolute; top: 10px; font-size: 11px; font-weight: 700;
+    letter-spacing: .06em; padding: 4px 10px; border-radius: 99px;
+    background: rgba(0,0,0,.6); color: #fff; pointer-events: none;
+  }
+  .tag.l { left: 10px; } .tag.r { right: 10px; }
+
+  #err {
+    background: var(--danger-soft); border: 1px solid var(--danger);
+    color: var(--danger); padding: 12px 14px; border-radius: 8px;
+    font-size: 13px; white-space: pre-wrap; word-break: break-word;
+  }
+  .spin {
+    width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.35);
+    border-top-color: #fff; border-radius: 50%; display: inline-block;
+    vertical-align: -3px; margin-right: 8px; animation: sp .7s linear infinite;
+  }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .hidden { display: none !important; }
+  details summary { cursor: pointer; font-size: 13px; color: var(--text-dim); }
+  footer { text-align: center; color: var(--text-dim); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Room Redesign</h1>
+    <p class="sub">部屋の写真をアップロードすると、スタイルを変えた部屋を生成します</p>
+  </header>
+
+  <!-- API key -->
+  <div class="card">
+    <h2>1. API キー</h2>
+    <label for="key">Gemini API キー</label>
+    <input type="password" id="key" placeholder="AIza..." autocomplete="off">
+    <p class="hint">
+      ブラウザの localStorage にのみ保存され、Google 以外のどこにも送信されません。
+      キーの取得 → <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>
+    </p>
+    <details style="margin-top:12px">
+      <summary>詳細設定</summary>
+      <div style="margin-top:10px">
+        <label for="model">モデル</label>
+        <input type="text" id="model" value="gemini-2.5-flash-image">
+        <p class="hint">画像編集に対応したモデル名。うまく動かない場合はここを変更してください。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- Upload -->
+  <div class="card">
+    <h2>2. 部屋の写真</h2>
+    <div id="drop">
+      <p><strong>クリックして選択</strong> または ドラッグ＆ドロップ<br>
+      <span style="font-size:12px">JPG / PNG / WebP</span></p>
+    </div>
+    <input type="file" id="file" accept="image/*" class="hidden">
+  </div>
+
+  <!-- Options -->
+  <div class="card">
+    <h2>3. スタイル</h2>
+    <div class="row">
+      <div>
+        <label for="room">部屋のタイプ</label>
+        <select id="room">
+          <option>Living Room</option>
+          <option>Dining Room</option>
+          <option>Bedroom</option>
+          <option>Bathroom</option>
+          <option>Office</option>
+          <option>Gaming Room</option>
+          <option>Kitchen</option>
+        </select>
+      </div>
+      <div>
+        <label for="theme">テーマ</label>
+        <select id="theme">
+          <option>Modern</option>
+          <option>Minimalist</option>
+          <option>Professional</option>
+          <option>Tropical</option>
+          <option>Vintage</option>
+          <option>Scandinavian</option>
+          <option>Industrial</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button id="go" class="btn-full" disabled>生成する</button>
+
+  <div id="errBox" class="card hidden" style="margin-top:16px">
+    <div id="err"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="resultCard" class="card hidden" style="margin-top:16px">
+    <h2>結果（ドラッグで比較）</h2>
+    <div id="compare">
+      <img id="beforeImg" alt="before">
+      <div id="afterWrap"><img id="afterImg" alt="after"></div>
+      <div id="handle"></div>
+      <span class="tag l">BEFORE</span>
+      <span class="tag r">AFTER</span>
+    </div>
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+      <button id="dl" class="btn-ghost">画像をダウンロード</button>
+      <button id="again" class="btn-ghost">もう一度生成</button>
+    </div>
+  </div>
+
+  <footer>
+    静的アプリ（サーバー不要）。生成はあなたの API キーで直接 Google に送信されます。
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const keyEl = $("key"), modelEl = $("model"), fileEl = $("file"), dropEl = $("drop");
+  const goEl = $("go"), errBox = $("errBox"), errEl = $("err");
+  const resultCard = $("resultCard"), beforeImg = $("beforeImg"), afterImg = $("afterImg");
+
+  const LS_KEY = "roomredesign.apikey";
+  const LS_MODEL = "roomredesign.model";
+
+  let imageDataUrl = null;   // full data URL of the uploaded photo
+  let imageB64 = null;       // base64 payload only
+  let imageMime = null;
+  let resultDataUrl = null;
+
+  /* ---------- persisted settings ---------- */
+  try {
+    const k = localStorage.getItem(LS_KEY);
+    if (k) keyEl.value = k;
+    const m = localStorage.getItem(LS_MODEL);
+    if (m) modelEl.value = m;
+  } catch (e) { /* private mode — ignore */ }
+
+  keyEl.addEventListener("input", () => {
+    try { localStorage.setItem(LS_KEY, keyEl.value.trim()); } catch (e) {}
+    refreshButton();
+  });
+  modelEl.addEventListener("input", () => {
+    try { localStorage.setItem(LS_MODEL, modelEl.value.trim()); } catch (e) {}
+  });
+
+  /* ---------- upload ---------- */
+  dropEl.addEventListener("click", () => fileEl.click());
+  dropEl.addEventListener("dragover", (e) => {
+    e.preventDefault(); dropEl.classList.add("over");
+  });
+  dropEl.addEventListener("dragleave", () => dropEl.classList.remove("over"));
+  dropEl.addEventListener("drop", (e) => {
+    e.preventDefault(); dropEl.classList.remove("over");
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+  fileEl.addEventListener("change", () => {
+    if (fileEl.files && fileEl.files[0]) loadFile(fileEl.files[0]);
+  });
+
+  function loadFile(file) {
+    if (!file.type.startsWith("image/")) {
+      showError("画像ファイルを選択してください。");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      imageDataUrl = reader.result;
+      const comma = imageDataUrl.indexOf(",");
+      imageB64 = imageDataUrl.slice(comma + 1);
+      imageMime = file.type;
+      dropEl.innerHTML = "";
+      const img = document.createElement("img");
+      img.id = "thumb";
+      img.src = imageDataUrl;
+      img.alt = "uploaded";
+      dropEl.appendChild(img);
+      const p = document.createElement("p");
+      p.style.marginTop = "10px";
+      p.style.fontSize = "12px";
+      p.textContent = "クリックで別の写真に変更";
+      dropEl.appendChild(p);
+      clearError();
+      refreshButton();
+    };
+    reader.onerror = () => showError("画像の読み込みに失敗しました。");
+    reader.readAsDataURL(file);
+  }
+
+  function refreshButton() {
+    goEl.disabled = !(imageB64 && keyEl.value.trim());
+  }
+
+  /* ---------- errors ---------- */
+  function showError(msg) {
+    errEl.textContent = msg;
+    errBox.classList.remove("hidden");
+  }
+  function clearError() { errBox.classList.add("hidden"); }
+
+  /* ---------- generation ---------- */
+  function buildPrompt() {
+    const room = $("room").value;
+    const theme = $("theme").value;
+    return (
+      "Redesign this " + room.toLowerCase() + " in a " + theme.toLowerCase() + " style. " +
+      "Keep the room's architecture, wall and window positions, door placement, ceiling height " +
+      "and the camera viewpoint exactly the same as the original photo. " +
+      "Only change the furniture, decor, materials, textures and color palette. " +
+      "The result must be a photorealistic interior photograph of the same room, " +
+      "well lit, high detail, realistic proportions."
+    );
+  }
+
+  async function callGemini(model, apiKey, modalities) {
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" +
+                encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+    const body = {
+      contents: [{
+        role: "user",
+        parts: [
+          { inline_data: { mime_type: imageMime, data: imageB64 } },
+          { text: buildPrompt() }
+        ]
+      }],
+      generationConfig: { responseModalities: modalities }
+    };
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const json = await res.json().catch(() => null);
+    if (!res.ok) {
+      const m = json && json.error && json.error.message
+        ? json.error.message
+        : ("HTTP " + res.status);
+      const err = new Error(m);
+      err.status = res.status;
+      throw err;
+    }
+    return json;
+  }
+
+  function extractImage(json) {
+    const cands = (json && json.candidates) || [];
+    for (const c of cands) {
+      const parts = (c.content && c.content.parts) || [];
+      for (const p of parts) {
+        const inline = p.inlineData || p.inline_data;
+        if (inline && inline.data) {
+          const mime = inline.mimeType || inline.mime_type || "image/png";
+          return "data:" + mime + ";base64," + inline.data;
+        }
+      }
+    }
+    return null;
+  }
+
+  goEl.addEventListener("click", async () => {
+    const apiKey = keyEl.value.trim();
+    const model = modelEl.value.trim() || "gemini-2.5-flash-image";
+    if (!apiKey || !imageB64) return;
+
+    clearError();
+    goEl.disabled = true;
+    goEl.innerHTML = '<span class="spin"></span>生成中… (20〜60秒)';
+
+    try {
+      let json;
+      try {
+        json = await callGemini(model, apiKey, ["IMAGE"]);
+      } catch (e1) {
+        // Some model versions require TEXT alongside IMAGE.
+        if (e1.status === 400) {
+          json = await callGemini(model, apiKey, ["TEXT", "IMAGE"]);
+        } else {
+          throw e1;
+        }
+      }
+
+      const out = extractImage(json);
+      if (!out) {
+        const fb = json && json.promptFeedback;
+        throw new Error(
+          "画像が返りませんでした。" +
+          (fb ? "\n理由: " + JSON.stringify(fb) : "\nモデル名が画像生成に対応しているか確認してください。")
+        );
+      }
+
+      resultDataUrl = out;
+      beforeImg.src = imageDataUrl;
+      afterImg.src = out;
+      resultCard.classList.remove("hidden");
+      setSplit(50);
+      resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    } catch (err) {
+      let msg = err.message || String(err);
+      if (msg.includes("Failed to fetch") || msg.includes("NetworkError")) {
+        msg += "\n\nネットワークまたは CORS でブロックされた可能性があります。" +
+               "ブラウザのコンソールを確認してください。";
+      }
+      showError("生成に失敗しました。\n\n" + msg);
+    } finally {
+      goEl.disabled = false;
+      goEl.textContent = "生成する";
+      refreshButton();
+    }
+  });
+
+  $("again").addEventListener("click", () => {
+    goEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    goEl.click();
+  });
+
+  $("dl").addEventListener("click", () => {
+    if (!resultDataUrl) return;
+    const a = document.createElement("a");
+    a.href = resultDataUrl;
+    a.download = "redesign-" + Date.now() + ".png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  /* ---------- before/after slider ---------- */
+  const compare = $("compare"), afterWrap = $("afterWrap"), handle = $("handle");
+
+  function setSplit(pct) {
+    pct = Math.max(0, Math.min(100, pct));
+    afterWrap.style.width = pct + "%";
+    handle.style.left = pct + "%";
+  }
+  function pointToPct(clientX) {
+    const r = compare.getBoundingClientRect();
+    return ((clientX - r.left) / r.width) * 100;
+  }
+  let dragging = false;
+  compare.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    compare.setPointerCapture(e.pointerId);
+    setSplit(pointToPct(e.clientX));
+  });
+  compare.addEventListener("pointermove", (e) => {
+    if (dragging) setSplit(pointToPct(e.clientX));
+  });
+  compare.addEventListener("pointerup", (e) => {
+    dragging = false;
+    try { compare.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  compare.addEventListener("pointercancel", () => { dragging = false; });
+
+  refreshButton();
+})();
+</script>
+</body>
+</html>
